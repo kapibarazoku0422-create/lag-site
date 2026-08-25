@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界一重いサイト</title>
+<meta name="description" content="阿部寛のホームページの対極。開くこと自体が高性能PCへの挑戦になる、サーバー不要の静的ホームページです。">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<script>if(location.search.indexOf("d=")>-1)document.documentElement.className+=" is-child";</script>
+
+<!-- レイアウト用。ここだけは軽い。 -->
+<link rel="stylesheet" href="css/site.css?v=4">
+
+<!-- 自動生成された8万セレクタのCSS。開くだけでスタイル解決が始まる。 -->
+<link rel="stylesheet" href="css/heavy.css?v=4" id="heavy-css">
+
+<!-- 阿部寛のホームページはWebフォントを1本も読まない。こちらは可変フォントを3本読む。 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" id="heavy-fonts"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&family=Noto+Sans+JP:wght@100..900&family=Dela+Gothic+One&display=swap">
+</head>
+
+<body>
+
+<!-- ============================================================ 起動画面 -->
+<!-- 開いた瞬間からサイトが自分で重量を積み始める。ここが最初の関門。 -->
+<div id="boot">
+  <div class="boot-inner">
+    <p class="boot-title">世界一重いサイト</p>
+    <p class="boot-sub">このページは、開くこと自体が高性能PCへの挑戦です。</p>
+
+    <div class="boot-pct"><span id="boot-pct">0</span><small>%</small></div>
+    <div class="boot-bar"><div class="boot-bar-fill" id="boot-bar"></div></div>
+    <p class="boot-phase" id="boot-phase">起動しています…</p>
+
+    <table class="boot-stat">
+      <tr><th>転送量</th>    <td id="s-bytes">-</td></tr>
+      <tr><th>DOMノード</th> <td id="s-nodes">-</td></tr>
+      <tr><th>CSSセレクタ</th><td id="s-sel">-</td></tr>
+      <tr><th>確保メモリ</th> <td id="s-mem">-</td></tr>
+      <tr><th>経過</th>      <td id="s-time">-</td></tr>
+    </table>
+
+    <p class="boot-warn" id="boot-warn">
+      画面が固まっても、それは正常です。あなたのPCが重量と格闘しています。
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================ 祝福画面 -->
+<!-- 全部を積みきってブラウザが生き残ったら、ここが出る。 -->
+<div id="celebrate" hidden>
+  <canvas id="confetti"></canvas>
+  <div class="cel-inner">
+    <div class="cel-emoji">🎉🎊🍾</div>
+    <h1 class="cel-title">おめでとうございます</h1>
+    <p class="cel-lead">あなたのPCは<b>高スペック</b>です。</p>
+    <p class="cel-desc">
+      世界一重いサイトを、あなたのマシンは<b>最後まで開ききりました</b>。
+      多くのPCはここに到達する前にタブごと力尽きます。
+    </p>
+
+    <table class="cel-stat">
+      <tr><th>耐えた転送量</th>    <td id="c-bytes">-</td></tr>
+      <tr><th>並べたDOMノード</th> <td id="c-nodes">-</td></tr>
+      <tr><th>評価したセレクタ</th><td id="c-sel">-</td></tr>
+      <tr><th>握ったメモリ</th>    <td id="c-mem">-</td></tr>
+      <tr><th>最長のフリーズ</th> <td id="c-frame">-</td></tr>
+      <tr><th>開くのにかかった時間</th><td id="c-time">-</td></tr>
+    </table>
+
+    <p class="cel-ratio">
+      阿部寛のホームページ 約 <b id="c-ratio">-</b> 個ぶんの重さを、<br>
+      あなたのPCは一度に持ち上げました。
+    </p>
+
+    <p class="cel-again">
+      <a href="?">もう一度挑戦する</a>
+      &nbsp;/&nbsp;
+      <a href="https://abehiroshi.la.coocan.jp/" target="_blank" rel="noopener">軽い世界へ戻る</a>
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================ 重量本体 -->
+<!-- 見えている必要はない。存在してレイアウトされることが重い。 -->
+<div id="stage" aria-hidden="true">
+  <canvas id="ray" width="320" height="240"></canvas>
+  <div class="gallery" id="gallery-static">
+    <img src="assets/noise-00.png" alt="" width="150" height="150"
+         onerror="this.parentNode.style.display='none'">
+    <img src="assets/noise-01.png" alt="" width="150" height="150">
+    <img src="assets/noise-02.png" alt="" width="150" height="150">
+    <img src="assets/noise-03.png" alt="" width="150" height="150">
+  </div>
+  <div id="gallery" class="gallery"></div>
+  <div id="field" class="field"></div>
+  <div id="frames" class="frames"></div>
+</div>
+
+<div class="build-badge" id="build-badge">build …</div>
+
+<script src="js/meter.js?v=4"></script>
+<script src="js/engine.js?v=4"></script>
+</body>
+</html>

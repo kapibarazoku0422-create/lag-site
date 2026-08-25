@@ -1,0 +1,13 @@
+# OS / エディタ
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# --- リポジトリを軽くしたい場合は以下のコメントを外してください ---
+# 除外しても index.html は動きます (その分の重量が減るだけ)。
+# 公開前に `python build.py` で再生成できます。
+# assets/
+# css/heavy.css
+# assets-manifest.json

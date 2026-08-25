@@ -1,0 +1,197 @@
+@charset "UTF-8";
+/* ------------------------------------------------------------------
+   世界一重いサイト / レイアウト用CSS
+   このファイルだけは軽い。
+   画面は「起動画面」と「祝福画面」の2枚だけ。操作UIは無い。
+------------------------------------------------------------------ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: #0b0b12;
+  color: #e8e8ee;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+               "MS PGothic", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body { min-height: 100vh; overflow-x: hidden; }
+a { color: #7db4ff; }
+
+/* ============================================================ 起動画面 */
+#boot {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1a1a2e, transparent),
+    #0b0b12;
+  padding: 24px;
+}
+.boot-inner { width: 100%; max-width: 520px; text-align: center; }
+
+.boot-title {
+  margin: 0 0 6px;
+  font-family: "Dela Gothic One", "Noto Serif JP", serif;
+  font-size: clamp(24px, 6vw, 40px);
+  letter-spacing: .04em;
+  background: linear-gradient(90deg, #ff4d6d, #ffd166, #06d6a0, #4d96ff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.boot-sub { margin: 0 0 26px; font-size: 13px; color: #9aa0b4; }
+
+.boot-pct {
+  font-family: "Dela Gothic One", monospace;
+  line-height: 1; margin-bottom: 12px;
+}
+.boot-pct #boot-pct { font-size: clamp(56px, 16vw, 96px); color: #fff; }
+.boot-pct small { font-size: 24px; color: #6b7192; margin-left: 4px; }
+
+.boot-bar {
+  height: 10px; background: #1c1c28; border-radius: 999px; overflow: hidden;
+  margin: 0 auto 14px; max-width: 480px;
+}
+.boot-bar-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #06d6a0, #ffd166, #ff4d6d);
+  transition: width .25s ease;
+}
+.boot-phase {
+  min-height: 1.4em; margin: 0 0 22px;
+  font-size: 13.5px; color: #cfd3e6;
+}
+
+.boot-stat {
+  width: 100%; max-width: 360px; margin: 0 auto 22px;
+  border-collapse: collapse;
+  font-family: Consolas, "MS Gothic", monospace; font-size: 12.5px;
+}
+.boot-stat th {
+  text-align: left; font-weight: normal; color: #7b81a0; padding: 3px 0;
+}
+.boot-stat td {
+  text-align: right; color: #e8e8ee; padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.boot-warn {
+  margin: 0; font-size: 11.5px; color: #6b7192; line-height: 1.7;
+  border-top: 1px solid #1c1c28; padding-top: 14px;
+}
+
+/* ============================================================ 祝福画面 */
+#celebrate {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(1000px 700px at 50% 0%, #16213e, transparent),
+    #0b0b12;
+  padding: 24px; overflow-y: auto;
+}
+#confetti {
+  position: fixed; inset: 0; z-index: 1;
+  width: 100%; height: 100%; pointer-events: none;
+}
+.cel-inner {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 560px; text-align: center;
+  padding: 8px 0;
+}
+.cel-emoji { font-size: clamp(40px, 12vw, 72px); line-height: 1; }
+.cel-title {
+  margin: 8px 0 6px;
+  font-family: "Dela Gothic One", "Noto Serif JP", serif;
+  font-size: clamp(28px, 8vw, 52px);
+  background: linear-gradient(90deg, #ffd166, #ff4d6d, #c77dff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.cel-lead { margin: 0 0 14px; font-size: clamp(16px, 4vw, 22px); color: #fff; }
+.cel-lead b { color: #ffd166; }
+.cel-desc { margin: 0 auto 22px; max-width: 460px; font-size: 14px; color: #c3c8dd; line-height: 1.8; }
+
+.cel-stat {
+  width: 100%; max-width: 420px; margin: 0 auto 20px;
+  border-collapse: collapse;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+  overflow: hidden;
+  font-family: Consolas, "MS Gothic", monospace; font-size: 13px;
+}
+.cel-stat tr + tr th, .cel-stat tr + tr td { border-top: 1px solid rgba(255,255,255,.06); }
+.cel-stat th { text-align: left; font-weight: normal; color: #9aa0b4; padding: 8px 14px; }
+.cel-stat td { text-align: right; color: #ffd166; padding: 8px 14px; font-variant-numeric: tabular-nums; }
+
+.cel-ratio { margin: 0 0 22px; font-size: 14px; color: #c3c8dd; line-height: 1.7; }
+.cel-ratio b { color: #06d6a0; font-size: 18px; }
+.cel-again { margin: 0; font-size: 14px; }
+.cel-again a { color: #7db4ff; text-decoration: none; border-bottom: 1px solid rgba(125,180,255,.4); }
+.cel-again a:hover { color: #fff; }
+
+/* ============================================================ 重量本体 (画面外) */
+/* 見えている必要はない。存在してレイアウトされることが重い。
+   起動画面の裏に置き、負荷だけ発生させる。 */
+#stage {
+  position: absolute; top: 0; left: 0; z-index: 1;
+  width: 100%; opacity: .001; pointer-events: none;
+}
+#ray { width: 320px; height: 240px; background: #000; image-rendering: pixelated; }
+.gallery img { width: 150px; height: 150px; margin: 2px; vertical-align: top; }
+.field { line-height: 0; }
+.frames iframe { width: 200px; height: 150px; border: 0; }
+
+/* 重量ブロック本体 */
+.brick {
+  display: inline-block; width: 12px; height: 12px; margin: 1px;
+  border-radius: 3px;
+  background-image: linear-gradient(135deg, #6ea8ff, #b06eff 45%, #ff6ea8);
+}
+.brick > span { display: block; width: 100%; height: 100%; border-radius: inherit; }
+
+/* 1ブロックにつき12枚の box-shadow */
+body.fx-shadow .brick {
+  box-shadow:
+    0 0 4px rgba(255,0,0,.5),   0 0 8px rgba(0,255,0,.45),
+    0 0 12px rgba(0,0,255,.4),  0 0 16px rgba(255,255,0,.35),
+    0 0 20px rgba(0,255,255,.3),0 0 24px rgba(255,0,255,.28),
+    inset 0 0 4px rgba(255,255,255,.6), inset 0 0 8px rgba(0,0,0,.5),
+    2px 2px 10px rgba(255,120,0,.4), -2px -2px 10px rgba(0,120,255,.4),
+    4px 4px 18px rgba(120,0,255,.3), -4px -4px 18px rgba(0,255,120,.3);
+}
+
+/* blur + アニメーション (合成レイヤを毎フレーム作り直させる) */
+body.fx-blur .brick {
+  filter: blur(2px) saturate(2.2) drop-shadow(0 0 5px rgba(255,0,128,.6));
+  animation: churn 1.6s linear infinite;
+  will-change: filter, transform;
+}
+@keyframes churn {
+  0%   { filter: blur(2px) saturate(2.2) hue-rotate(0deg)   drop-shadow(0 0 5px rgba(255,0,128,.6)); transform: rotate(0deg) scale(1); }
+  50%  { filter: blur(4px) saturate(3.2) hue-rotate(180deg) drop-shadow(0 0 10px rgba(0,255,200,.7)); transform: rotate(180deg) scale(1.2); }
+  100% { filter: blur(2px) saturate(2.2) hue-rotate(360deg) drop-shadow(0 0 5px rgba(255,0,128,.6)); transform: rotate(360deg) scale(1); }
+}
+
+/* 最後の一撃: body にこのクラスが付くと、全ブロックのスタイルが
+   まるごと無効化され、巨大セレクタ群 × 全ノードの再解決が一度に走る。 */
+body.reflow-bomb .brick {
+  transform: rotate(.5deg) scale(1.0002) translateZ(0);
+  filter: contrast(1.02) hue-rotate(1deg);
+}
+body.reflow-bomb .brick > span { opacity: .999; outline: 1px solid transparent; }
+
+/* ============================================================ ビルド表示 */
+/* キャッシュで古いJSを掴んでいないか一目で分かるように、版を出す。 */
+.build-badge {
+  position: fixed; left: 8px; bottom: 8px; z-index: 300;
+  font-family: Consolas, monospace; font-size: 11px;
+  color: #6b7192; background: rgba(0,0,0,.35);
+  padding: 2px 8px; border-radius: 999px; pointer-events: none;
+  letter-spacing: .04em;
+}
+html.is-child .build-badge { display: none; }
+
+/* ============================================================ 子iframe */
+html.is-child body { background: #0b0b12; }
+html.is-child #boot,
+html.is-child #celebrate { display: none !important; }
+html.is-child #stage { position: static; opacity: 1; }

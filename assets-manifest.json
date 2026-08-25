@@ -1,0 +1,43 @@
+{
+  "images": [
+    {
+      "src": "assets/noise-00.png",
+      "bytes": 2882468,
+      "w": 980,
+      "h": 980
+    },
+    {
+      "src": "assets/noise-01.png",
+      "bytes": 2882468,
+      "w": 980,
+      "h": 980
+    },
+    {
+      "src": "assets/noise-02.png",
+      "bytes": 2882468,
+      "w": 980,
+      "h": 980
+    },
+    {
+      "src": "assets/noise-03.png",
+      "bytes": 2882468,
+      "w": 980,
+      "h": 980
+    }
+  ],
+  "css": [
+    {
+      "src": "css/heavy.css",
+      "bytes": 7340174,
+      "selectors": 83809
+    }
+  ],
+  "json": [
+    {
+      "src": "assets/ballast.json",
+      "bytes": 2186301,
+      "rows": 4994
+    }
+  ],
+  "total": 21056347
+}
